@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shout</title>
+<link rel="stylesheet" href="shout.css">
+</head>
+<body>
+<!-- Opened without Araniko's script: only this line ("Opened outside Araniko"). -->
+<div class="outside" id="outside" hidden>
+  <span data-icon="megaphone" aria-hidden="true"></span>
+  <div>Open Shout in Araniko to use it.</div>
+</div>
+
+<main class="plug" id="app" hidden>
+  <!-- The kit list: New launch kit, then this project's kits, newest first (storage "kits"). -->
+  <nav class="kits" aria-label="Launch kits">
+    <button type="button" class="pc" id="newKit"><span data-icon="plus" aria-hidden="true"></span>New launch kit</button>
+    <div class="kh" id="kitsHead" hidden>Your launch kits</div>
+    <div id="kitList"></div>
+  </nav>
+
+  <section class="body" id="body">
+    <!-- 01 Pick a feature -->
+    <div class="w" data-view="pick">
+      <h2 class="hd">What did you ship?</h2>
+      <p class="sub" id="pickSub">Pick something Nayo merged, and Shout turns it into posts, store text and screenshots.</p>
+
+      <div id="pickList">
+        <div class="gh" id="pickHead">Merged in the last 30 days</div>
+        <div class="card" role="radiogroup" aria-label="What did you ship?" id="pickRows"></div>
+      </div>
+
+      <div id="describeBox" hidden>
+        <button type="button" class="back" id="backToList"><span data-icon="back" aria-hidden="true"></span>Back to the list</button>
+        <div class="msg" id="nothingMerged" hidden><span data-icon="info" aria-hidden="true"></span><div id="nothingText"></div></div>
+        <label class="sr" for="describe">What you shipped</label>
+        <textarea id="describe" class="ta" spellcheck="true" autocomplete="off" maxlength="4000"
+          placeholder="What does it do, and who is it for?"></textarea>
+      </div>
+
+      <div class="foot">
+        <span class="note" id="pickNote"></span>
+        <button type="button" class="btn fill" id="next" disabled>Next<span data-icon="next" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <!-- 02 Choose what to make -->
+    <div class="w wide" data-view="choose" hidden>
+      <button type="button" class="back" id="backToPick"><span data-icon="back" aria-hidden="true"></span><span id="featureTitle"></span></button>
+      <h2 class="hd">What should Shout make?</h2>
+      <p class="sub">Nayo writes it and takes the screenshots. You check it and post it yourself.</p>
+      <div class="choose">
+        <div class="card" id="pieceRows" role="group" aria-label="What should Shout make?"></div>
+        <div class="side">
+          <div class="field">
+            <label for="voice">Voice</label>
+            <div class="sel">
+              <select id="voice" class="input">
+                <option>Plain</option><option>Playful</option><option>Professional</option>
+              </select>
+              <span data-icon="down" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="audience">Who it's for</label>
+            <input id="audience" class="input" type="text" maxlength="200" autocomplete="off" placeholder="People who…">
+          </div>
+          <div class="field">
+            <label for="note">Anything Nayo should know?</label>
+            <textarea id="note" class="input area" maxlength="1000" placeholder="For example: it's free for everyone"></textarea>
+          </div>
+          <span class="fine">Defaults come from Shout's settings for this project.</span>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="note" id="sendNote">Saved in this project. Nothing is posted anywhere.</span>
+        <button type="button" class="btn fill" id="make" disabled><span data-icon="sent" aria-hidden="true"></span><span id="makeLabel">Make the launch kit</span></button>
+      </div>
+    </div>
+
+    <!-- 03 Making: making.js fills #makingBody in part 2. -->
+    <div class="w" data-view="making" hidden>
+      <h2 class="hd" id="makingTitle"></h2>
+      <p class="sub" id="makingSub"></p>
+      <div id="makingBody"></div>
+    </div>
+
+    <!-- 04 / 05 A ready kit: kit.js fills #kitSub and #kitBody; #kitTools holds shots.js's ••• menu; shots.js fills the Screenshots piece (05). -->
+    <div class="w kitw" data-view="kit" hidden>
+      <div class="kittop">
+        <div class="kithd">
+          <h2 class="hd" id="kitTitle"></h2>
+          <p class="sub" id="kitSub"></p>
+        </div>
+        <div id="kitTools"></div>
+      </div>
+      <div id="kitBody"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating line: short notices (setStatus). -->
+<div class="line" id="line" role="status" hidden></div>
+
+<script src="icons.js"></script>
+<script src="orb-engine.js"></script>
+<script src="shout.js"></script>
+<script src="making.js"></script>
+<script src="kit.js"></script>
+<script src="shots.js"></script>
+</body>
+</html>
