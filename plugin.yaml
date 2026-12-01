@@ -2,8 +2,9 @@ name: shout
 title: Shout
 summary: Turns a finished feature into posts, store text and screenshots to share
 author: Araniko team
-version: 0.1.0
+version: 0.1.1
 icon: Megaphone01Icon
+color: "#ec5fa0"
 category: shipping
 needs:
   araniko: ">=2.21.0"
